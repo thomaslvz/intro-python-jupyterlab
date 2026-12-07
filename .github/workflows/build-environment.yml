@@ -1,0 +1,19 @@
+name: jupyterlite-build
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.12
+  - pip
+  - jupyter_server
+  - jupyterlite-core=0.8.7
+  - jupyterlite-xeus>=4.3
+  - jupyterlab=4.6.6
+  - notebook=7.6.5
+
+  - pip:
+      - jupyterlab-language-pack-fr-FR
+      - jupyterlite-p5-kernel==0.3.0
+      - jupyterlab-fasta>=3.3.0,<4
+      - jupyterlab-geojson>=3.4.0,<4

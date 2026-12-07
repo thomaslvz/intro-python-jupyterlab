@@ -1,0 +1,22 @@
+name: student-python
+
+channels:
+  - https://prefix.dev/emscripten-forge-4x
+  - https://prefix.dev/conda-forge
+
+dependencies:
+  - xeus-python
+
+  # Scientific computing
+  - numpy
+  - pandas >=3,<4
+  - scipy
+  - statsmodels
+
+  # Data visualization
+  - matplotlib
+  - seaborn
+  - plotly
+
+  # Jupyter widgets
+  - ipywidgets

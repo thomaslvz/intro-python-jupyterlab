@@ -6,25 +6,32 @@ on:
       - main
   pull_request:
     branches:
-      - '*'
+      - "*"
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Setup Python
-        uses: actions/setup-python@v7
+
+      - name: Setup Micromamba
+        uses: mamba-org/setup-micromamba@v1
         with:
-          python-version: '3.13'
-      - name: Install the dependencies
-        run: |
-          python -m pip install -r requirements.txt
+          micromamba-version: "2.0.5"
+          environment-file: .github/build-environment.yml
+          cache-environment: true
+
       - name: Build the JupyterLite site
+        shell: bash -l {0}
         run: |
           cp README.md content
-          jupyter lite build --contents content --output-dir dist
+          jupyter lite build \
+            --contents content \
+            --output-dir dist \
+            --XeusAddon.mount_jupyterlite_content=True
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
@@ -33,6 +40,7 @@ jobs:
   deploy:
     needs: build
     if: github.ref == 'refs/heads/main'
+
     permissions:
       pages: write
       id-token: write
@@ -42,6 +50,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     runs-on: ubuntu-latest
+
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
